@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace GroceryStore
@@ -25,7 +25,21 @@ namespace GroceryStore
                 {
                     viewItems();
                 }
-                else if (choice == 3)
+                else if(choice==3)
+                {
+                    Console.WriteLine("enter the words");
+                    string ob = Console.ReadLine();
+                    Search(ob);
+                    Console.WriteLine("enter the two numbers");
+                    int min = int.Parse(Console.ReadLine());
+                    int max = int.Parse(Console.ReadLine());
+                    Numsearch(min, max);
+                    Console.WriteLine("enter the category of item");
+                    string jb = Console.ReadLine();
+                    categorysearch(jb);
+                }
+               
+                else if (choice == 6)
                 {
                     if (_service.GetSalesCount() < 2)
                     {
@@ -61,7 +75,7 @@ namespace GroceryStore
                     Console.WriteLine("This is The Total Bill, Pay At The Counter - Rs." + result.totalPrice);
                     Console.WriteLine("\nThank You For Shopping Here");
                 }
-                else if (choice == 4)
+                else if (choice == 7)
                 {
                     if (_service.GetSaleCounter() < 1)
                     {
@@ -72,7 +86,7 @@ namespace GroceryStore
                     Console.WriteLine("\nHere You will Find the Top Performing Category in Total Sales");
                     Console.WriteLine("\nThe Category Most Sold According to Our Records is:- " + _service.GetTopPerformingCategory());
                 }
-                else if (choice == 5)
+                else if (choice == 8)
                 {
                     Console.WriteLine("Program Exit");
                     return;
@@ -113,9 +127,10 @@ namespace GroceryStore
             Console.WriteLine("\n---- Grocery Store Management System ----");
             Console.WriteLine("1. Add Stuff in Inventory");
             Console.WriteLine("2. Display All Items in Inventory");
-            Console.WriteLine("3. Buy Something From the Store(Must Add Atleast 5 Items to Inventory)");
-            Console.WriteLine("4. Top Sales");
-            Console.WriteLine("5. Exit");
+            Console.WriteLine("3. Name Search numeric search and category search in that order");
+            Console.WriteLine("6. buy a product");
+            Console.WriteLine("7. top sales");
+            Console.WriteLine("8. exit");
             Console.Write("Enter Choice: ");
         }
 
@@ -184,6 +199,144 @@ namespace GroceryStore
                     Console.WriteLine("-------------------");
                 }
             }
+        }
+        public void Search(string obj)
+        {
+            List<Item> items = _service.GetInventory();
+            List<string> res = new List<string>();
+            for (int i = 0; i < items.Count; i++)
+            {
+                bool okay = true;
+                string test = items[i].GetName();
+
+                for (int j = 0; j < test.Length; j++)
+                {
+
+                    if (obj[0] == test[j])
+                    {
+                        int g = 0;
+                        for (int k = j; k < obj.Length + j; k++)
+                        {
+                            
+                            if (obj[g] != test[k])
+                            {
+                                
+                                okay = false;
+                                break;
+                            }
+                            g=g+1;
+                        }
+                        if (okay)
+                        {
+                            res.Add(test);
+                            break;
+                        }
+                    }
+
+
+                }
+            }
+            if (res.Count == 0)
+            {
+                Console.WriteLine("This list is empty you search has no match\n");
+                return;
+            }
+            else
+                Console.WriteLine("these are the search results\n");
+            
+            for (int i = 0; i < items.Count; i++)
+            {
+                for (int j = 0; j < items.Count; j++)
+                {
+                    if (items[i].GetName() == res[j])
+                    {
+                        Console.Write("\nNAME=");
+                        Console.WriteLine(items[i].GetName());
+                        Console.Write("price=");
+                        Console.WriteLine(items[i].GetPrice());
+                        Console.Write("Category=");
+                        Console.WriteLine(items[i].GetCategory());
+                    }
+                }
+            }
+
+        }
+        public void Numsearch(int min,int max)
+        {
+            List<Item> items = _service.GetInventory();
+            List<int> res = new List<int>();
+            for (int i = 0; i < items.Count; i++)
+            {
+                
+                int test = items[i].GetPrice();
+
+               if(test>=min && test<=max)
+                {
+                    res.Add(test);
+                }
+            }
+            if (res.Count == 0)
+            {
+                Console.WriteLine("This list is empty you search has no match\n");
+                return;
+            }
+            else
+                Console.WriteLine("these are the search results\n");
+            for (int i = 0; i < items.Count; i++)
+            {
+                for (int j = 0; j < items.Count; j++)
+                {
+                    if (items[i].GetPrice() == res[j])
+                    {
+                        Console.Write("\nNAME=");
+                        Console.WriteLine(items[i].GetName());
+                        Console.Write("price=");
+                        Console.WriteLine(items[i].GetPrice());
+                        Console.Write("Category=");
+                        Console.WriteLine(items[i].GetCategory());
+                    }
+                }
+            }
+
+        }
+        public void categorysearch(string cat)
+        {
+            List<Item> items = _service.GetInventory();
+            List<string> res = new List<string>();
+            for (int i = 0; i < items.Count; i++)
+            {
+                bool okay = true;
+                string test = items[i].GetCategory();
+                if(test==cat)
+                {
+                    res.Add(test);
+                }
+                
+            }
+            if (res.Count == 0)
+            {
+                Console.WriteLine("This list is empty you search has no match\n");
+                return;
+            }
+            else
+                Console.WriteLine("these are the search results\n");
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                for (int j = 0; j < items.Count; j++)
+                {
+                    if (items[i].GetCategory() == res[j])
+                    {
+                        Console.Write("\nNAME=");
+                        Console.WriteLine(items[i].GetName());
+                        Console.Write("price=");
+                        Console.WriteLine(items[i].GetPrice());
+                        Console.Write("Category=");
+                        Console.WriteLine(items[i].GetCategory());
+                    }
+                }
+            }
+
         }
     }
 }
