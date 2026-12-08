@@ -1,0 +1,27 @@
+CREATE DATABASE UserDB;
+GO
+USE UserDB;
+GO
+CREATE TABLE Users (
+    Name VARCHAR(50) NOT NULL,
+    Age INT NOT NULL,
+    Contact VARCHAR(50) NOT NULL,
+    FavoriteColor VARCHAR(50) NOT NULL,
+    FavoriteMovie VARCHAR(50) NOT NULL
+);
+GO
+
+CREATE DATABASE GroceryStoreDB;
+GO
+USE GroceryStoreDB;
+GO
+CREATE TABLE Employees (
+    Name VARCHAR(50) NOT NULL,
+    Salary INT NOT NULL,
+    Designation VARCHAR(50) NOT NULL
+);
+CREATE TABLE Items (
+    Category VARCHAR(50) NOT NULL,
+    Name VARCHAR(50) NOT NULL,
+    Price INT NOT NULL
+);
